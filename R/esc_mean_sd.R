@@ -16,6 +16,10 @@
 #'
 #' @inheritParams esc_beta
 #'
+#' @details The contrast is the first group's mean minus the second group's
+#'   mean. For a standardized mean difference, a larger mean in the first
+#'   group gives a positive effect size.
+#'
 #' @return The effect size \code{es}, the standard error \code{se}, the variance
 #'         of the effect size \code{var}, the lower and upper confidence limits
 #'         \code{ci.lo} and \code{ci.hi}, the weight factor \code{w} and the
