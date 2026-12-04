@@ -22,14 +22,20 @@
 #'
 #' @export
 convert_d2r <- function(d, se, v, grp1n, grp2n, info = NULL, study = NULL) {
-  # check if parameter are complete
-  if ((missing(se) || is.null(se) || is.na(se)) && (missing(v) || is.null(v) || is.na(v))) {
+  has_se <- !missing(se) && !is.null(se) && any(!is.na(se))
+  if (has_se) {
+    se_variance <- se^2
+    if (anyNA(se_variance) && !missing(v) && !is.null(v) && any(!is.na(v))) {
+      n <- max(length(se_variance), length(v))
+      se_variance <- rep_len(se_variance, n)
+      missing_se <- is.na(se_variance)
+      se_variance[missing_se] <- rep_len(v, n)[missing_se]
+    }
+    v <- se_variance
+  } else if (missing(v) || is.null(v) || !any(!is.na(v))) {
     warning("Either `se` or `v` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = NA, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
-
-  # do we have se?
-  if (!missing(se) && !is.null(se) && !is.na(se)) v <- se^2
 
   # do we have a separate info string?
   if (is.null(info)) info <- "effect size d to effect size correlation"
