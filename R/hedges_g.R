@@ -8,6 +8,12 @@
 #'
 #' @return The requested effect size.
 #'
+#' @details \code{pearsons_r()} returns the non-negative magnitude of the
+#'   correlation. Effects of equal magnitude and opposite direction give the same result, such as
+#'   \code{d = -0.2} and \code{d = 0.2}, or \code{or = 0.5} and \code{or = 2}.
+#'   Use \code{\link{convert_d2r}()} for a signed correlation from Cohen's
+#'   \code{d} when group sizes and a standard error or variance are available.
+#'
 #' @references Lipsey MW, Wilson DB. 2001. Practical meta-analysis. Thousand Oaks, Calif: Sage Publications
 #'             \cr \cr
 #'             Wilson DB. 2016. Formulas Used by the "Practical Meta-Analysis Effect Size Calculator". Unpublished manuscript: George Mason University
@@ -29,6 +35,10 @@
 #' # convert from f or r to d
 #' cohens_d(f = .3)
 #' cohens_d(r = .25)
+#'
+#' # convert to correlation magnitude
+#' pearsons_r(d = c(-0.2, 0.2))
+#' pearsons_r(or = c(0.5, 2))
 #'
 #' # functions are vectorized
 #' hedges_g(c(0.75, .3), c(50, 70))
