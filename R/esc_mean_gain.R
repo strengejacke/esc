@@ -48,9 +48,12 @@
 #'   second group).
 #'   \cr \cr
 #'   If the pre-post standard deviations are available, no correlation value
-#'   \code{grp1r} resp. \code{grp2r} needs to be specified, because these can
-#'   then be computed based on t-value computation. However, if \code{grp1r}
-#'   is specified, this value will be used (and no t-test performed).
+#'   is required. Each omitted correlation defaults to \code{0.5}, as in
+#'   \href{https://www.campbellcollaboration.org/calculator/d-gain-scores-prepost-sds}{Wilson's calculator}.
+#'   Supply \code{grp1r} or \code{grp2r} to use a different correlation for
+#'   that group. The correlation affects the estimated variance. When only
+#'   the gain-score standard deviation is available for a group, supply its
+#'   correlation.
 #'
 #' @examples
 #' # effect size of mean gain scores, with available pre-post values
@@ -58,11 +61,10 @@
 #'               post1sd = 8.33, grp1n = 78, pre2mean = 10.77, pre2sd = 10.73,
 #'               post2mean = 8.83, post2sd = 9.67, grp2n = 83)
 #'
-#' # same as above, but with assumed correlation of .5
-#' # Note that effect size is the same, but variance differs
-#' esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1, grp1r = .5,
+#' # use a pre-post correlation of .7 for each group
+#' esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1, grp1r = .7,
 #'               post1sd = 8.33, grp1n = 78, pre2mean = 10.77, pre2sd = 10.73,
-#'               post2mean = 8.83, post2sd = 9.67, grp2n = 83, grp2r = .5)
+#'               post2mean = 8.83, post2sd = 9.67, grp2n = 83, grp2r = .7)
 #'
 #' # effect size based on gain scores for mean and sd. note that the
 #' # pre-post correlations must be given
@@ -107,43 +109,26 @@ esc_mean_gain <- function(pre1mean, pre1sd, post1mean, post1sd, grp1n, gain1mean
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
-  # check if arguments are complete
-  if (!missing(pre1sd) && !is.null(pre1sd) && !is.na(pre1sd) && !missing(post1sd) && !is.null(post1sd) && !is.na(post1sd) && !missing(grp1r) && !is.null(grp1r) && !is.na(grp1r)) {
-    message("Pre-post correlation `grp1r` is specified, although it could be computed from `pre1sd` and `post1sd`. If `grp1r` is missing, correlation of pre-post scores will be computed automatically.", call. = F)
-  }
+  missing_grp1r <- missing(grp1r) || is.null(grp1r) || is.na(grp1r)
+  missing_grp2r <- missing(grp2r) || is.null(grp2r) || is.na(grp2r)
 
-  # check if arguments are complete
-  if (!missing(pre2sd) && !is.null(pre2sd) && !is.na(pre2sd) && !missing(post2sd) && !is.null(post2sd) && !is.na(post2sd) && !missing(grp2r) && !is.null(grp2r) && !is.na(grp2r)) {
-    message("Pre-post correlation `grp2r` is specified, although it could be computed from `pre2sd` and `post2sd`. If `grp2r` is missing, correlation of pre-post scores will be computed automatically.", call. = F)
-  }
-
-  # check if arguments are complete
-  if (((missing(pre1sd) || is.null(pre1sd) || is.na(pre1sd)) || (missing(post1sd) || is.null(post1sd) || is.na(post1sd))) && (missing(grp1r) || is.null(grp1r) || is.na(grp1r))) {
+  if (missing_grp1r &&
+      (missing(pre1sd) || is.null(pre1sd) || is.na(pre1sd) ||
+       missing(post1sd) || is.null(post1sd) || is.na(post1sd))) {
     warning("`grp1r` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
-  # check if arguments are complete
-  if (((missing(pre2sd) || is.null(pre2sd) || is.na(pre2sd)) || (missing(post2sd) || is.null(post2sd) || is.na(post2sd))) && (missing(grp2r) || is.null(grp2r) || is.na(grp2r))) {
+  if (missing_grp2r &&
+      (missing(pre2sd) || is.null(pre2sd) || is.na(pre2sd) ||
+       missing(post2sd) || is.null(post2sd) || is.na(post2sd))) {
     warning("`grp2r` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
-  # compute r for group 1, based on t-test
-  if (missing(grp1r)) {
-    # compute t-value
-    tgrp1 <- esc_compute_t(pre1mean, post1mean, pre1sd, post1sd, grp1n)
-    # compute correlation
-    grp1r <- ((pre1sd^2 * tgrp1^2 + post1sd^2 * tgrp1^2) - (post1mean - pre1mean)^2 * grp1n) / (2 * pre1sd * post1sd * tgrp1^2)
-  }
-
-  # compute r for group 2, based on t-test
-  if (missing(grp2r)) {
-    # compute t-value
-    tgrp2 <- esc_compute_t(pre2mean, post2mean, pre2sd, post2sd, grp2n)
-    # compute correlation
-    grp2r <- ((pre2sd^2 * tgrp2^2 + post2sd^2 * tgrp2^2) - (post2mean - pre2mean)^2 * grp2n) / (2 * pre2sd * post2sd * tgrp2^2)
-  }
+  # Wilson's calculator assumes a correlation of 0.5 when only marginal SDs are available.
+  if (missing_grp1r) grp1r <- 0.5
+  if (missing_grp2r) grp2r <- 0.5
 
   # compute sd for group 1
   if (missing(pre1sd) || missing(post1sd) || is.null(pre1sd) || is.null(post1sd))
@@ -189,10 +174,4 @@ esc_mean_gain <- function(pre1mean, pre1sd, post1mean, post1sd, grp1n, gain1mean
     info = info,
     study = study
   )
-}
-
-
-esc_compute_t <- function(m1, m2, s1, s2, n) {
-  se <- sqrt((s1^2 / (n / 2)) + (s2^2 / (n / 2)))
-  (m1 - m2) / se
 }

@@ -101,9 +101,12 @@ For this function, either the gain scores of mean and sd
   second group).
   \cr \cr
   If the pre-post standard deviations are available, no correlation value
-  \code{grp1r} resp. \code{grp2r} needs to be specified, because these can
-  then be computed based on t-value computation. However, if \code{grp1r}
-  is specified, this value will be used (and no t-test performed).
+  is required. Each omitted correlation defaults to \code{0.5}, as in
+  \href{https://www.campbellcollaboration.org/calculator/d-gain-scores-prepost-sds}{Wilson's calculator}.
+  Supply \code{grp1r} or \code{grp2r} to use a different correlation for
+  that group. The correlation affects the estimated variance. When only
+  the gain-score standard deviation is available for a group, supply its
+  correlation.
 }
 \note{
 If \code{es.type = "r"}, Fisher's transformation for the effect size
@@ -115,11 +118,10 @@ esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1,
               post1sd = 8.33, grp1n = 78, pre2mean = 10.77, pre2sd = 10.73,
               post2mean = 8.83, post2sd = 9.67, grp2n = 83)
 
-# same as above, but with assumed correlation of .5
-# Note that effect size is the same, but variance differs
-esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1, grp1r = .5,
+# use a pre-post correlation of .7 for each group
+esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1, grp1r = .7,
               post1sd = 8.33, grp1n = 78, pre2mean = 10.77, pre2sd = 10.73,
-              post2mean = 8.83, post2sd = 9.67, grp2n = 83, grp2r = .5)
+              post2mean = 8.83, post2sd = 9.67, grp2n = 83, grp2r = .7)
 
 # effect size based on gain scores for mean and sd. note that the
 # pre-post correlations must be given
