@@ -109,6 +109,21 @@ For this function, either the gain scores of mean and sd
 If \code{es.type = "r"}, Fisher's transformation for the effect size
   \code{r} and their confidence intervals are also returned.
 }
+\section{Standardization}{
+
+For independent groups with pre-test and post-test standard deviations,
+this function averages the two variances within each group, pools the
+group variances with weights proportional to their degrees of freedom,
+and takes the square root. Cohen's \code{d} divides the difference in
+mean gains by this pooled standard deviation. Hedges' \code{g} applies
+a small-sample correction.
+
+Pooling only post-test variances can give a different standardized
+estimate for the same mean gain contrast, as the example shows.
+\href{https://www.campbellcollaboration.org/calculator/equations}{Wilson's formula reference}
+describes the alternative denominators.
+}
+
 \examples{
 # effect size of mean gain scores, with available pre-post values
 esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1,
@@ -125,6 +140,19 @@ esc_mean_gain(pre1mean = 13.07, pre1sd = 11.95, post1mean = 6.1, grp1r = .5,
 # pre-post correlations must be given
 esc_mean_gain(gain1mean = 1.5, gain1sd = 1, grp1n = 40, grp1r = .5,
               gain2mean = .7, gain2sd = .8, grp2n = 50, grp2r = .5)
+
+# Compare Hedges' g for the same gain contrast using two pooled SDs.
+g_both <- esc_mean_gain(
+  pre1mean = 3.34, pre1sd = 1.76, post1mean = 3.28, post1sd = 2.07,
+  grp1n = 34,
+  pre2mean = 3.81, pre2sd = 1.79, post2mean = 8.43, post2sd = 0.83,
+  grp2n = 34, es.type = "g"
+)$es
+gain_contrast <- (3.34 - 3.28) - (3.81 - 8.43)
+post_sd <- sqrt(mean(c(2.07, 0.83)^2)) # Equal group sizes
+df <- 34 + 34 - 2
+g_post <- (1 - 3 / (4 * df - 1)) * gain_contrast / post_sd
+c(pre_and_post = g_both, post_only = g_post)
 
 }
 \references{
