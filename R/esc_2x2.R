@@ -16,8 +16,12 @@
 #'         \code{ci.lo} and \code{ci.hi}, the weight factor \code{w} and the
 #'         total sample size \code{totaln}.
 #'
-#' @note If \code{es.type = "r"}, Fisher's transformation for the effect size
-#'       \code{r} and their confidence intervals are also returned.
+#' @note With \code{es.type = "r"}, the function converts the log odds ratio
+#' to a standardized mean difference and then approximates a correlation with
+#' \code{\link{convert_d2r}}. This conversion uses the treatment and control
+#' sample sizes, so transposing the table can change the result. The correlation
+#' has a different interpretation from the risk ratio and the phi coefficient.
+#' The output also includes Fisher's transformation and its confidence limits.
 #'
 #' @references Lipsey MW, Wilson DB. 2001. Practical meta-analysis. Thousand Oaks, Calif: Sage Publications
 #'             \cr \cr
@@ -29,6 +33,9 @@
 #'
 #' # effect size odds ratio
 #' esc_2x2(grp1yes = 30, grp1no = 50, grp2yes = 40, grp2no = 45, es.type = "or")
+#'
+#' # correlation approximated from the treatment and control counts
+#' esc_2x2(grp1yes = 30, grp1no = 50, grp2yes = 40, grp2no = 45, es.type = "r")
 #'
 #' @export
 esc_2x2 <- function(grp1yes,
