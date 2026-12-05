@@ -4,7 +4,7 @@
 #' @description Compute effect size from Standardized Regression Coefficient.
 #'
 #' @param beta The standardized beta coefficient.
-#' @param sdy The standard deviation of the dependent variable.
+#' @param sdy The sample standard deviation of the dependent variable across both groups.
 #' @param grp1n Treatment group sample size.
 #' @param grp2n Control group sample size.
 #' @param es.type Type of effect size that should be returned.

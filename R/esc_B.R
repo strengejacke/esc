@@ -11,6 +11,12 @@
 #'         \code{ci.lo} and \code{ci.hi}, the weight factor \code{w} and the
 #'         total sample size \code{totaln}.
 #'
+#' @details For a regression coefficient on a two-group dummy variable, the
+#'   function removes the between-group sum of squares implied by \code{b} from
+#'   the total sum of squares implied by \code{sdy}. It then divides \code{b} by
+#'   the estimated pooled within-group standard deviation. See equations 19 and
+#'   20 in section 3.14 of \href{https://mason.gmu.edu/~dwilsonb/downloads/esformulas.pdf}{Wilson's calculator formulas}.
+#'
 #' @note If \code{es.type = "r"}, Fisher's transformation for the effect size
 #'       \code{r} and their confidence intervals are also returned.
 #'
