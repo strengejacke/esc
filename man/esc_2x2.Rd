@@ -53,8 +53,12 @@ The effect size \code{es}, the standard error \code{se}, the variance
 Compute effect size from a 2 by 2 frequency table.
 }
 \note{
-If \code{es.type = "r"}, Fisher's transformation for the effect size
-      \code{r} and their confidence intervals are also returned.
+With \code{es.type = "r"}, the function converts the log odds ratio
+to a standardized mean difference and then approximates a correlation with
+\code{\link{convert_d2r}}. This conversion uses the treatment and control
+sample sizes, so transposing the table can change the result. The correlation
+has a different interpretation from the risk ratio and the phi coefficient.
+The output also includes Fisher's transformation and its confidence limits.
 }
 \examples{
 # effect size log odds
@@ -62,6 +66,9 @@ esc_2x2(grp1yes = 30, grp1no = 50, grp2yes = 40, grp2no = 45)
 
 # effect size odds ratio
 esc_2x2(grp1yes = 30, grp1no = 50, grp2yes = 40, grp2no = 45, es.type = "or")
+
+# correlation approximated from the treatment and control counts
+esc_2x2(grp1yes = 30, grp1no = 50, grp2yes = 40, grp2no = 45, es.type = "r")
 
 }
 \references{
