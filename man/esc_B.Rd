@@ -16,7 +16,7 @@ esc_B(
 \arguments{
 \item{b}{The unstandardized coefficient B.}
 
-\item{sdy}{The standard deviation of the dependent variable.}
+\item{sdy}{The sample standard deviation of the dependent variable across both groups.}
 
 \item{grp1n}{Treatment group sample size.}
 
@@ -47,6 +47,13 @@ The effect size \code{es}, the standard error \code{se}, the variance
 }
 \description{
 Compute effect size from Unstandardized Regression Coefficient.
+}
+\details{
+For a regression coefficient on a two-group dummy variable, the
+  function removes the between-group sum of squares implied by \code{b} from
+  the total sum of squares implied by \code{sdy}. It then divides \code{b} by
+  the estimated pooled within-group standard deviation. See equations 19 and
+  20 in section 3.14 of \href{https://mason.gmu.edu/~dwilsonb/downloads/esformulas.pdf}{Wilson's calculator formulas}.
 }
 \note{
 If \code{es.type = "r"}, Fisher's transformation for the effect size

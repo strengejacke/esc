@@ -16,7 +16,7 @@ esc_beta(
 \arguments{
 \item{beta}{The standardized beta coefficient.}
 
-\item{sdy}{The standard deviation of the dependent variable.}
+\item{sdy}{The sample standard deviation of the dependent variable across both groups.}
 
 \item{grp1n}{Treatment group sample size.}
 
