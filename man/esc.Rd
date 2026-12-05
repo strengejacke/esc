@@ -25,9 +25,11 @@
 
   }
   \strong{Correlation Effect Size} \cr \cr
-  If the correlation effect size \code{r} is computed, the transformed Fisher's z and their confidence
-  intervals are also returned. The variance and standard error for the correlation effect size r are always
-  based on Fisher's transformation.
+  Correlation conversions can also return Fisher's \code{z} and its confidence
+  limits. The calculation of \code{var} and \code{se} depends on the conversion.
+  \code{\link{convert_d2r}} uses the variance of the standardized mean difference
+  and the group sizes. The direct correlation conversion in \code{\link{esc_t}}
+  uses \code{1 / (totaln - 3)} as the variance on the Fisher \code{z} scale.
   \cr \cr
   \strong{Odds Ratio Effect Size} \cr \cr
   For odds ratios, the variance and standard error are always returned on the log-scale!

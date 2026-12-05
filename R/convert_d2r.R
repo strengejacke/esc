@@ -13,6 +13,13 @@
 #'         total sample size \code{totaln}. Furthermore, Fisher's z and
 #'         confidence intervals are returned.
 #'
+#' @details Let \code{p} be the proportion of observations in the first group
+#'   and \code{v} the variance of \code{d}. The returned variance is
+#'   \code{v / (v + 1 / (p * (1 - p)))}. The function uses its square root
+#'   as the standard error for the confidence limits around Fisher's
+#'   \code{z}. It transforms those limits back to the correlation scale
+#'   for \code{ci.lo} and \code{ci.hi}.
+#'
 #' @references Lipsey MW, Wilson DB. 2001. Practical meta-analysis. Thousand Oaks, Calif: Sage Publications
 #'             \cr \cr
 #'             Wilson DB. 2016. Formulas Used by the "Practical Meta-Analysis Effect Size Calculator". Unpublished manuscript: George Mason University

@@ -63,8 +63,12 @@ Compute effect size from mean and either group-based standard
              deviations or full sample standard deviation.
 }
 \note{
-If \code{es.type = "r"}, Fisher's transformation for the effect size
-      \code{r} and their confidence intervals are also returned.
+If \code{es.type = "r"}, \code{\link{convert_d2r}} computes the
+      standard error from the variance of the standardized mean difference
+      and the group sizes. The result includes Fisher's \code{z} and its
+      confidence limits. For Pearson correlation from bivariate normal
+      observations, the usual Fisher \code{z} standard error is
+      \code{1 / sqrt(totaln - 3)}.
 }
 \examples{
 # with standard deviations for each group
@@ -82,6 +86,14 @@ esc_mean_sd(
 
 # with full sample standard deviations
 esc_mean_sd(grp1m = 7, grp1n = 50, grp2m = 9, grp2n = 60, totalsd = 4)
+
+# compare standard errors for the two calculations
+result <- esc_mean_sd(
+  grp1m = 7, grp1sd = 2, grp1n = 50,
+  grp2m = 9, grp2sd = 3, grp2n = 60,
+  es.type = "r"
+)
+c(converted = result$se, pearson_z = 1 / sqrt(result$totaln - 3))
 
 }
 \references{

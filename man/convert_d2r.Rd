@@ -36,6 +36,14 @@ The effect size \code{es}, the standard error \code{se}, the variance
 \description{
 Compute effect size correlation from effect size \code{d}.
 }
+\details{
+Let \code{p} be the proportion of observations in the first group
+  and \code{v} the variance of \code{d}. The returned variance is
+  \code{v / (v + 1 / (p * (1 - p)))}. The function uses its square root
+  as the standard error for the confidence limits around Fisher's
+  \code{z}. It transforms those limits back to the correlation scale
+  for \code{ci.lo} and \code{ci.hi}.
+}
 \examples{
 convert_d2r(d = 0.7, se = 0.5, grp1n = 70, grp2n = 80)
 
