@@ -88,6 +88,10 @@ odds_ratio <- function(d, eta, f, logit, r) {
 
 
 convert_to_d <- function(d, r, f, eta, or, logit) {
+  if (sum(!missing(d), !missing(r), !missing(f), !missing(eta), !missing(or), !missing(logit)) > 1L) {
+    warning("Supply only one effect size argument.", call. = FALSE)
+  }
+
   # convert effect size into d
   if (!missing(d)) d <- d
   if (!missing(r)) d <- ((2 * r) / sqrt(1 - (r^2)))
