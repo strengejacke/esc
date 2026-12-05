@@ -47,6 +47,12 @@
 #'   \code{pre1sd} and \code{post1sd} and the counterpart arguments for the
 #'   second group).
 #'   \cr \cr
+#'   The contrast is the first group's mean gain minus the second group's mean
+#'   gain. When you provide pre-test and post-test means, each gain is computed
+#'   as pre-test minus post-test. A larger increase in the first group therefore
+#'   gives a negative standardized mean difference. Use pre-test minus post-test
+#'   for both groups when supplying mean gains directly to reproduce this sign.
+#'   \cr \cr
 #'   If the pre-post standard deviations are available, no correlation value
 #'   \code{grp1r} resp. \code{grp2r} needs to be specified, because these can
 #'   then be computed based on t-value computation. However, if \code{grp1r}

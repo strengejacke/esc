@@ -62,6 +62,11 @@ The effect size \code{es}, the standard error \code{se}, the variance
 Compute effect size from mean and either group-based standard
              deviations or full sample standard deviation.
 }
+\details{
+The contrast is the first group's mean minus the second group's
+  mean. For a standardized mean difference, a larger mean in the first
+  group gives a positive effect size.
+}
 \note{
 If \code{es.type = "r"}, \code{\link{convert_d2r}} computes the
       standard error from the variance of the standardized mean difference
