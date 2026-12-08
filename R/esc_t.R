@@ -57,21 +57,21 @@ esc_t <- function(t, p, totaln, grp1n, grp2n, es.type = c("d", "g", "or", "logit
     info <- "t-value"
 
   # check if parameter are complete
-  if ((missing(t) || is.null(t) || is.na(t)) && (missing(p) || is.null(p) || is.na(p))) {
+  if ((missing(t) || is.null(t) || anyNA(t)) && (missing(p) || is.null(p) || anyNA(p))) {
     warning("Either `t` or `p` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   # check if parameter are complete
-  if ((missing(totaln) || is.null(totaln) || is.na(totaln)) &&
-      ((missing(grp1n) || is.null(grp1n) || is.na(grp1n)) ||
-       (missing(grp2n) || is.null(grp2n) || is.na(grp2n)))) {
+  if ((missing(totaln) || is.null(totaln) || anyNA(totaln)) &&
+      ((missing(grp1n) || is.null(grp1n) || anyNA(grp1n)) ||
+       (missing(grp2n) || is.null(grp2n) || anyNA(grp2n)))) {
     warning("Either `totaln` or both `grp1n` and `grp2n` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   # if we have no total sample size, compute it from group sizes
-  if (missing(totaln) || is.null(totaln) || is.na(totaln)) {
+  if (missing(totaln) || is.null(totaln) || anyNA(totaln)) {
     totaln <- grp1n + grp2n
     equal.size <- F
   } else {
@@ -80,7 +80,7 @@ esc_t <- function(t, p, totaln, grp1n, grp2n, es.type = c("d", "g", "or", "logit
 
   # if we have no t-value, compute it from p.
   # divide p by two, because two-tailed.
-  if (missing(t) || is.null(t) || is.na(t))
+  if (missing(t) || is.null(t) || anyNA(t))
     t <- stats::qt(p = p / 2, df = totaln - 2, lower.tail = F)
 
   # for t-test, directly estimate effect size
