@@ -28,3 +28,16 @@ tot <- esc_mean_sd(
   totalsd = c(2, 0.1)
 )
 stopifnot(length(tot$es) == 2)
+
+# Conversions to other effect size types, as in esc_2x2() and esc_bin_prop().
+for (type in c("or", "logit", "f", "eta", "cox.or")) {
+  vec <- esc_t(t = c(2, 3), totaln = c(40, 50), es.type = type)
+  one <- esc_t(t = 3, totaln = 50, es.type = type)
+  stopifnot(length(vec$es) == 2, isTRUE(all.equal(unname(vec$es[2]), unname(one$es))))
+}
+
+x2 <- esc_2x2(grp1yes = c(30, 20), grp1no = c(50, 40), grp2yes = c(40, 30), grp2no = c(45, 50))
+stopifnot(length(x2$es) == 2)
+
+bp <- esc_bin_prop(prop1event = c(0.3, 0.4), grp1n = c(50, 60), prop2event = c(0.5, 0.3), grp2n = c(60, 50))
+stopifnot(length(bp$es) == 2)
