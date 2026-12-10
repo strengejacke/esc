@@ -5,6 +5,7 @@
 
 * Fixed confidence limits of `convert_d2etasq()`, which were exponentiated.
 * Fixed variance, standard error, weight and confidence limits of effect size _f_ in `convert_d2f()`, `convert_or2d()` and `es.type = "f"`. They used the variance of _d_ instead of a quarter of it.
+* Fixed `esc_mean_sd()` with `totalsd`. The pooled standard deviation now divides the within-group sum of squares by `N - 2` instead of `N - 1`, and a missing `totalsd` no longer overrides valid group standard deviations.
 
 * Fixed issue is `esc_mean_sd()` when arguments contained missing values.
 

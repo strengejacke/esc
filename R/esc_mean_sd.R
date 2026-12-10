@@ -82,9 +82,10 @@ esc_mean_sd <- function(grp1m, grp1sd, grp1n, grp2m, grp2sd, grp2n, totalsd, r,
   info <- "mean and sd"
 
   # compute pooled standard deviation.
-  if (!missing(totalsd) && !is.null(totalsd)) {
-    # pooled sd from full sample sd, formula from book
-    sdp <- ((totalsd^2 * (totaln - 1) - ((dm^2 * grp1n * grp2n) / totaln)) / (totaln - 1))
+  if (!missing(totalsd) && !is.null(totalsd) && !anyNA(totalsd)) {
+    # pooled sd from full sample sd. total sum of squares = within sum of
+    # squares + between sum of squares, pooled variance = within SS / (N - 2)
+    sdp <- ((totalsd^2 * (totaln - 1) - ((dm^2 * grp1n * grp2n) / totaln)) / (totaln - 2))
 
     # pooled sd from full sample sd, formula from unpublished manuscript. formulas vary,
     # email-correspondence with author suggests that book-formula should be correct
