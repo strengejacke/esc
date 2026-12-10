@@ -1,6 +1,9 @@
 # esc 0.5.2
 
 * Fixed `esc_mean_se()`, which converted standard errors into standard deviations with `sqrt(n - 1)` instead of `sqrt(n)`.
+* Fixed `eta_squared()` and `convert_d2etasq()`, which returned `d^2 / (1 + d^2) / 2` instead of `d^2 / (d^2 + 4)`. The conversion is now the inverse of `cohens_d(eta = )`.
+
+* Fixed confidence limits of `convert_d2etasq()`, which were exponentiated.
 
 * Fixed issue is `esc_mean_sd()` when arguments contained missing values.
 
