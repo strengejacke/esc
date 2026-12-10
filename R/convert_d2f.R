@@ -38,6 +38,9 @@ convert_d2f <- function(d, se, v, totaln, info = NULL, study = NULL) {
   # do we have se?
   if (!missing(se) && !is.null(se) && !is.na(se)) v <- se^2
 
+  # f = d / 2, so the variance of f is a quarter of the variance of d
+  v <- v / 4
+
   # return effect size f
   structure(
     class = c("esc", "convert_d2f"),

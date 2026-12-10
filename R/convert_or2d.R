@@ -76,7 +76,10 @@ convert_or2d <- function(or, se, v, totaln, es.type = c("d", "cox.d", "g", "f", 
     }
 
     # f?
-    if (es.type == "f") es <- cohens_f(d = es)
+    if (es.type == "f") {
+      es <- cohens_f(d = es)
+      v <- v / 4
+    }
 
     # eta squared?
     if (es.type == "eta") es <- eta_squared(d = es)

@@ -44,7 +44,7 @@ hedges_g <- function(d, totaln) {
 #' @export
 eta_squared <- function(d, r, f, or, logit) {
   d <- convert_to_d(d = d, r = r, f = f, or = or, logit = logit)
-  (d^2 / (1 + d^2)) / 2
+  d^2 / (d^2 + 4)
 }
 
 
