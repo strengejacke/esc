@@ -1,3 +1,5 @@
+url: https://strengejacke.github.io/esc/
+
 authors:
   Daniel Lüdecke:
     href: https://github.com/strengejacke
@@ -7,6 +9,10 @@ template:
     bootswatch: cosmo
 
 reference:
+- title: "Package Overview"
+  contents:
+  - esc-package
+
 - title: "Effect Size Conversion"
   contents:
   - convert_d2etasq
