@@ -151,8 +151,8 @@ esc_mean_se <- function(grp1m, grp1se, grp1n, grp2m, grp2se, grp2n, r,
                         es.type = c("d", "g", "or", "logit", "r", "f", "eta", "cox.or", "cox.log"), study = NULL) {
   es.type <- match.arg(es.type)
 
-  grp1sd <- grp1se * sqrt(grp1n - 1)
-  grp2sd <- grp2se * sqrt(grp2n - 1)
+  grp1sd <- grp1se * sqrt(grp1n)
+  grp2sd <- grp2se * sqrt(grp2n)
 
   info <- "mean and se"
 

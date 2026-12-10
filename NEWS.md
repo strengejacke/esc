@@ -1,5 +1,7 @@
 # esc 0.5.2
 
+* Fixed `esc_mean_se()`, which converted standard errors into standard deviations with `sqrt(n - 1)` instead of `sqrt(n)`.
+
 * Fixed issue is `esc_mean_sd()` when arguments contained missing values.
 
 # esc 0.5.1
