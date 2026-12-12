@@ -13,6 +13,20 @@ difference (`d`), Cohen’s `f`, `eta` squared, Hedges’ `g`, correlation
 coefficient effect size `r` or Fisher’s transformation `z`, odds ratio
 or log odds effect size.
 
+### Raw means from single groups
+
+For studies reporting one group mean on the same outcome scale, use each sample mean as the study estimate (`yi`). For an unweighted sample of `n` independent observations, the mean has standard error `sd / sqrt(n)` and sampling variance `sd^2 / n` (`vi`). If a study reports the mean’s standard error, square that value to obtain `vi`.
+
+``` r
+studies <- data.frame(mean = c(12, 14), sd = c(4, 5), n = c(25, 100))
+transform(studies, yi = mean, sei = sd / sqrt(n), vi = sd^2 / n)[c("yi", "sei", "vi")]
+#>   yi sei   vi
+#> 1 12 0.8 0.64
+#> 2 14 0.5 0.25
+```
+
+`metafor::escalc()` also computes `yi` and `vi` from the means, standard deviations, and sample sizes with `measure = "MN"`. [metafor reference](https://wviechtb.github.io/metafor/reference/escalc.html)
+
 ### Return values
 
 The return value of all functions has the same structure:
