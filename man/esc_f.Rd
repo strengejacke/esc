@@ -53,6 +53,13 @@ Compute effect size from One-way Anova with two independent groups.
 This function only applies to \emph{one-way Anova} F-tests with
       \emph{two independent groups}, either equal or unequal sample sizes.
       \cr \cr
+      In an ordinary one-way ANOVA with pooled within-group variance, the
+      F statistic is the square of the pooled two-sample t statistic.
+      The group 1 minus group 2 contrast supplies its sign.
+      For a signed standardized mean difference and confidence interval,
+      pass the signed square root of \code{f} and the group sample sizes
+      to \code{\link{esc_t}}.
+      \cr \cr
       If \code{es.type = "r"}, Fisher's transformation for the effect size
       \code{r} and their confidence intervals are also returned.
 }
@@ -62,6 +69,9 @@ esc_f(f = 5.5, grp1n = 100, grp2n = 150)
 
 # equal sample size
 esc_f(f = 5.5, totaln = 200)
+
+# the treatment minus control contrast is negative
+esc_t(t = -sqrt(5.5), grp1n = 100, grp2n = 150)
 
 }
 \references{
