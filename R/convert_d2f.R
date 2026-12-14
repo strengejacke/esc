@@ -30,13 +30,13 @@ convert_d2f <- function(d, se, v, totaln, info = NULL, study = NULL) {
   es <- d / 2
 
   # check if parameter are complete
-  if ((missing(se) || is.null(se) || is.na(se)) && (missing(v) || is.null(v) || is.na(v))) {
+  if ((missing(se) || is.null(se) || anyNA(se)) && (missing(v) || is.null(v) || anyNA(v))) {
     warning("Either `se` or `v` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = "f", grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   # do we have se?
-  if (!missing(se) && !is.null(se) && !is.na(se)) v <- se^2
+  if (!missing(se) && !is.null(se) && !anyNA(se)) v <- se^2
 
   # return effect size f
   structure(

@@ -90,8 +90,8 @@ esc_mean_sd <- function(grp1m, grp1sd, grp1n, grp2m, grp2sd, grp2n, totalsd, r,
     # email-correspondence with author suggests that book-formula should be correct
     # however, in some case value might be negative, so sqrt is not possible, use
     # alternative formula then
-    if (sdp < 0)
-      sdp <- (totalsd^2 * (totaln - 1) - ((grp1m^2 + grp2m^2 - 2 * grp1m * grp2m) / totaln)) / totaln
+    neg <- !is.na(sdp) & sdp < 0
+    sdp[neg] <- ((totalsd^2 * (totaln - 1) - ((grp1m^2 + grp2m^2 - 2 * grp1m * grp2m) / totaln)) / totaln)[neg]
 
     sd_pooled <- sqrt(sdp)
   } else if (!missing(r)) {

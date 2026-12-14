@@ -1,5 +1,9 @@
 # esc 0.5.2
 
+* `esc_mean_gain()`, `esc_t()`, `esc_f()`, `esc_rpb()`, `esc_chisq()`, `esc_2x2()`, `esc_bin_prop()` and `esc_mean_sd()` (with `totalsd`) accept vectors with one element per study, as `esc_mean_sd()` already did (#11).
+
+* `esc_mean_gain()` gets the argument `gain.direction`. With `"post-pre"`, gains from pre-test and post-test means are computed as post minus pre, so that an increase in the first group gives a positive effect size (#6). The default is unchanged.
+
 * Fixed issue is `esc_mean_sd()` when arguments contained missing values.
 
 # esc 0.5.1

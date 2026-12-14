@@ -25,6 +25,13 @@
 #' @param grp2r The (estimated) correlation of pre-post scores for the second
 #'   group.
 #'
+#' @param gain.direction Direction of the gain scores that are computed from
+#'   pre-test and post-test means. \code{"pre-post"} (default) computes
+#'   pre-test minus post-test, as in earlier versions. \code{"post-pre"}
+#'   computes post-test minus pre-test, so that a larger increase in the first
+#'   group gives a positive effect size. Gain scores given in \code{gain1mean}
+#'   and \code{gain2mean} are used unchanged.
+#'
 #' @inheritParams esc_beta
 #' @inheritParams esc_mean_sd
 #'
@@ -52,6 +59,8 @@
 #'   as pre-test minus post-test. A larger increase in the first group therefore
 #'   gives a negative standardized mean difference. Use pre-test minus post-test
 #'   for both groups when supplying mean gains directly to reproduce this sign.
+#'   Set \code{gain.direction = "post-pre"} to compute post-test minus pre-test
+#'   instead.
 #'   \cr \cr
 #'   If the pre-post standard deviations are available, no correlation value
 #'   is required. Each omitted correlation defaults to \code{0.5}, as in
@@ -106,54 +115,56 @@
 #' @export
 esc_mean_gain <- function(pre1mean, pre1sd, post1mean, post1sd, grp1n, gain1mean, gain1sd, grp1r,
                           pre2mean, pre2sd, post2mean, post2sd, grp2n, gain2mean, gain2sd, grp2r, r,
-                          es.type = c("d", "g", "or", "logit", "r", "f", "eta", "cox.or", "cox.log"), study = NULL) {
+                          es.type = c("d", "g", "or", "logit", "r", "f", "eta", "cox.or", "cox.log"), study = NULL,
+                          gain.direction = c("pre-post", "post-pre")) {
   es.type <- match.arg(es.type)
+  gain.direction <- match.arg(gain.direction)
 
   # check if arguments are complete
-  if ((missing(gain1mean) || is.null(gain1mean) || is.na(gain1mean)) &&
-      ((missing(pre1mean) || is.null(pre1mean) || is.na(pre1mean)) ||
-       (missing(post1mean) || is.null(post1mean) || is.na(post1mean)))) {
+  if ((missing(gain1mean) || is.null(gain1mean) || anyNA(gain1mean)) &&
+      ((missing(pre1mean) || is.null(pre1mean) || anyNA(pre1mean)) ||
+       (missing(post1mean) || is.null(post1mean) || anyNA(post1mean)))) {
     warning("Either `pre1mean` and `post1mean` or `gain1mean` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   # check if arguments are complete
-  if ((missing(gain2mean) || is.null(gain2mean) || is.na(gain2mean)) &&
-      ((missing(pre2mean) || is.null(pre2mean) || is.na(pre2mean)) ||
-       (missing(post2mean) || is.null(post2mean) || is.na(post2mean)))) {
+  if ((missing(gain2mean) || is.null(gain2mean) || anyNA(gain2mean)) &&
+      ((missing(pre2mean) || is.null(pre2mean) || anyNA(pre2mean)) ||
+       (missing(post2mean) || is.null(post2mean) || anyNA(post2mean)))) {
     warning("Either `pre2mean` and `post2mean` or `gain2mean` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   # check if arguments are complete
-  if ((missing(gain1sd) || is.null(gain1sd) || is.na(gain1sd)) &&
-      ((missing(pre1sd) || is.null(pre1sd) || is.na(pre1sd)) ||
-       (missing(post1sd) || is.null(post1sd) || is.na(post1sd)))) {
+  if ((missing(gain1sd) || is.null(gain1sd) || anyNA(gain1sd)) &&
+      ((missing(pre1sd) || is.null(pre1sd) || anyNA(pre1sd)) ||
+       (missing(post1sd) || is.null(post1sd) || anyNA(post1sd)))) {
     warning("Either `pre1sd` and `post1sd` or `gain1sd` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   # check if arguments are complete
-  if ((missing(gain2sd) || is.null(gain2sd) || is.na(gain2sd)) &&
-      ((missing(pre2sd) || is.null(pre2sd) || is.na(pre2sd)) ||
-       (missing(post2sd) || is.null(post2sd) || is.na(post2sd)))) {
+  if ((missing(gain2sd) || is.null(gain2sd) || anyNA(gain2sd)) &&
+      ((missing(pre2sd) || is.null(pre2sd) || anyNA(pre2sd)) ||
+       (missing(post2sd) || is.null(post2sd) || anyNA(post2sd)))) {
     warning("Either `pre2sd` and `post2sd` or `gain2sd` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
-  missing_grp1r <- missing(grp1r) || is.null(grp1r) || is.na(grp1r)
-  missing_grp2r <- missing(grp2r) || is.null(grp2r) || is.na(grp2r)
+  missing_grp1r <- missing(grp1r) || is.null(grp1r) || anyNA(grp1r)
+  missing_grp2r <- missing(grp2r) || is.null(grp2r) || anyNA(grp2r)
 
   if (missing_grp1r &&
-      (missing(pre1sd) || is.null(pre1sd) || is.na(pre1sd) ||
-       missing(post1sd) || is.null(post1sd) || is.na(post1sd))) {
+      (missing(pre1sd) || is.null(pre1sd) || anyNA(pre1sd) ||
+       missing(post1sd) || is.null(post1sd) || anyNA(post1sd))) {
     warning("`grp1r` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
 
   if (missing_grp2r &&
-      (missing(pre2sd) || is.null(pre2sd) || is.na(pre2sd) ||
-       missing(post2sd) || is.null(post2sd) || is.na(post2sd))) {
+      (missing(pre2sd) || is.null(pre2sd) || anyNA(pre2sd) ||
+       missing(post2sd) || is.null(post2sd) || anyNA(post2sd))) {
     warning("`grp2r` must be specified.", call. = F)
     return(esc_generic(es = NA, v = NA, es.type = es.type, grp1n = NA, grp2n = NA, info = NA, study = NA))
   }
@@ -176,8 +187,13 @@ esc_mean_gain <- function(pre1mean, pre1sd, post1mean, post1sd, grp1n, gain1mean
 
 
   # compute mean gain scores for groups 1 and 2
-  if (missing(gain1mean)) gain1mean <- pre1mean - post1mean
-  if (missing(gain2mean)) gain2mean <- pre2mean - post2mean
+  if (gain.direction == "post-pre") {
+    if (missing(gain1mean)) gain1mean <- post1mean - pre1mean
+    if (missing(gain2mean)) gain2mean <- post2mean - pre2mean
+  } else {
+    if (missing(gain1mean)) gain1mean <- pre1mean - post1mean
+    if (missing(gain2mean)) gain2mean <- pre2mean - post2mean
+  }
 
   info = "mean gain score"
 

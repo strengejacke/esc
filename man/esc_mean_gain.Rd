@@ -23,7 +23,8 @@ esc_mean_gain(
   grp2r,
   r,
   es.type = c("d", "g", "or", "logit", "r", "f", "eta", "cox.or", "cox.log"),
-  study = NULL
+  study = NULL,
+  gain.direction = c("pre-post", "post-pre")
 )
 }
 \arguments{
@@ -81,6 +82,13 @@ group.}
 \item{study}{Optional string with the study name. Using \code{\link{combine_esc}} or
 \code{as.data.frame} on \code{esc}-objects will add this as column
 in the returned data frame.}
+
+\item{gain.direction}{Direction of the gain scores that are computed from
+pre-test and post-test means. \code{"pre-post"} (default) computes
+pre-test minus post-test, as in earlier versions. \code{"post-pre"}
+computes post-test minus pre-test, so that a larger increase in the first
+group gives a positive effect size. Gain scores given in \code{gain1mean}
+and \code{gain2mean} are used unchanged.}
 }
 \value{
 The effect size \code{es}, the standard error \code{se}, the variance
@@ -105,6 +113,8 @@ For this function, either the gain scores of mean and sd
   as pre-test minus post-test. A larger increase in the first group therefore
   gives a negative standardized mean difference. Use pre-test minus post-test
   for both groups when supplying mean gains directly to reproduce this sign.
+  Set \code{gain.direction = "post-pre"} to compute post-test minus pre-test
+  instead.
   \cr \cr
   If the pre-post standard deviations are available, no correlation value
   is required. Each omitted correlation defaults to \code{0.5}, as in
