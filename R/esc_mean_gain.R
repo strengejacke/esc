@@ -25,6 +25,13 @@
 #' @param grp2r The (estimated) correlation of pre-post scores for the second
 #'   group.
 #'
+#' @param gain.direction Direction of the gain scores that are computed from
+#'   pre-test and post-test means. \code{"pre-post"} (default) computes
+#'   pre-test minus post-test, as in earlier versions. \code{"post-pre"}
+#'   computes post-test minus pre-test, so that a larger increase in the first
+#'   group gives a positive effect size. Gain scores given in \code{gain1mean}
+#'   and \code{gain2mean} are used unchanged.
+#'
 #' @inheritParams esc_beta
 #' @inheritParams esc_mean_sd
 #'
@@ -52,6 +59,8 @@
 #'   as pre-test minus post-test. A larger increase in the first group therefore
 #'   gives a negative standardized mean difference. Use pre-test minus post-test
 #'   for both groups when supplying mean gains directly to reproduce this sign.
+#'   Set \code{gain.direction = "post-pre"} to compute post-test minus pre-test
+#'   instead.
 #'   \cr \cr
 #'   If the pre-post standard deviations are available, no correlation value
 #'   is required. Each omitted correlation defaults to \code{0.5}, as in
@@ -106,8 +115,10 @@
 #' @export
 esc_mean_gain <- function(pre1mean, pre1sd, post1mean, post1sd, grp1n, gain1mean, gain1sd, grp1r,
                           pre2mean, pre2sd, post2mean, post2sd, grp2n, gain2mean, gain2sd, grp2r, r,
-                          es.type = c("d", "g", "or", "logit", "r", "f", "eta", "cox.or", "cox.log"), study = NULL) {
+                          es.type = c("d", "g", "or", "logit", "r", "f", "eta", "cox.or", "cox.log"), study = NULL,
+                          gain.direction = c("pre-post", "post-pre")) {
   es.type <- match.arg(es.type)
+  gain.direction <- match.arg(gain.direction)
 
   # check if arguments are complete
   if ((missing(gain1mean) || is.null(gain1mean) || anyNA(gain1mean)) &&
@@ -176,8 +187,13 @@ esc_mean_gain <- function(pre1mean, pre1sd, post1mean, post1sd, grp1n, gain1mean
 
 
   # compute mean gain scores for groups 1 and 2
-  if (missing(gain1mean)) gain1mean <- pre1mean - post1mean
-  if (missing(gain2mean)) gain2mean <- pre2mean - post2mean
+  if (gain.direction == "post-pre") {
+    if (missing(gain1mean)) gain1mean <- post1mean - pre1mean
+    if (missing(gain2mean)) gain2mean <- post2mean - pre2mean
+  } else {
+    if (missing(gain1mean)) gain1mean <- pre1mean - post1mean
+    if (missing(gain2mean)) gain2mean <- pre2mean - post2mean
+  }
 
   info = "mean gain score"
 
